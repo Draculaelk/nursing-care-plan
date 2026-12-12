@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nursing Care Plan — assessment to NANDA diagnosis</title>
+<meta name="description" content="Enter the findings from a patient assessment and get NANDA-I nursing diagnoses with a full care plan you can print.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top no-print">
+  <div class="wrap">
+    <h1>Nursing Care Plan</h1>
+    <p class="sub">Assessment findings in, NANDA-I diagnosis and care plan out. Works offline, no login.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <form id="assess" class="no-print" autocomplete="off">
+
+    <details class="sec" open>
+      <summary><span>1. Patient</span><span class="ar" dir="rtl">بيانات المريض</span></summary>
+      <div class="grid">
+        <label class="field wide">
+          <span class="lb">Patient name <span class="ar" dir="rtl">اسم المريض</span></span>
+          <input type="text" name="ptName" placeholder="Full name">
+        </label>
+        <label class="field">
+          <span class="lb">Age <span class="ar" dir="rtl">السن</span></span>
+          <input type="number" name="ptAge" inputmode="numeric" min="0" max="120" placeholder="years">
+        </label>
+        <label class="field">
+          <span class="lb">Sex <span class="ar" dir="rtl">النوع</span></span>
+          <select name="ptSex">
+            <option value="">—</option>
+            <option value="Male">Male / ذكر</option>
+            <option value="Female">Female / أنثى</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Ward <span class="ar" dir="rtl">القسم</span></span>
+          <input type="text" name="ward" placeholder="Medical ward">
+        </label>
+        <label class="field">
+          <span class="lb">Bed <span class="ar" dir="rtl">رقم السرير</span></span>
+          <input type="text" name="bed">
+        </label>
+        <label class="field">
+          <span class="lb">Admission date <span class="ar" dir="rtl">تاريخ الدخول</span></span>
+          <input type="date" name="admDate">
+        </label>
+        <label class="field">
+          <span class="lb">Assessment date <span class="ar" dir="rtl">تاريخ الفحص</span></span>
+          <input type="date" name="assDate">
+        </label>
+        <label class="field">
+          <span class="lb">Informant <span class="ar" dir="rtl">مصدر المعلومات</span></span>
+          <select name="informant">
+            <option value="">—</option>
+            <option value="Patient">Patient / المريض</option>
+            <option value="Family">Family / الأهل</option>
+            <option value="Other">Other / مصدر آخر</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Marital status <span class="ar" dir="rtl">الحالة الاجتماعية</span></span>
+          <input type="text" name="marital" placeholder="Married / single">
+        </label>
+        <label class="field">
+          <span class="lb">Occupation <span class="ar" dir="rtl">الوظيفة</span></span>
+          <input type="text" name="occupation">
+        </label>
+        <label class="field">
+          <span class="lb">Allergies <span class="ar" dir="rtl">الحساسية</span></span>
+          <input type="text" name="allergy" placeholder="None known">
+        </label>
+        <label class="field wide">
+          <span class="lb">Medical diagnosis <span class="ar" dir="rtl">التشخيص الطبي</span></span>
+          <input type="text" name="medDx" placeholder="e.g. acute gastroenteritis">
+        </label>
+      </div>
+    </details>
+
+    <details class="sec" open>
+      <summary><span>2. Chief complaint</span><span class="ar" dir="rtl">الشكوى الرئيسية</span></summary>
+      <div class="grid">
+        <label class="field wide">
+          <span class="lb">What brought him in <span class="ar" dir="rtl">الشكوى</span></span>
+          <input type="text" name="cc" placeholder="e.g. diarrhoea and vomiting for 3 days">
+        </label>
+        <label class="field">
+          <span class="lb">Duration <span class="ar" dir="rtl">المدة</span></span>
+          <input type="text" name="ccDuration" placeholder="3 days">
+        </label>
+      </div>
+    </details>
+
+    <details class="sec" open>
+      <summary><span>3. Bowel and abdomen</span><span class="ar" dir="rtl">الأمعاء والبطن</span></summary>
+      <div class="grid">
+
+        <label class="field">
+          <span class="lb">Diarrhoea <span class="ar" dir="rtl">إسهال</span></span>
+          <select name="diarrhea"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Stools per day <span class="ar" dir="rtl">عدد مرات الإسهال يومياً</span></span>
+          <input type="number" name="stoolFreq" inputmode="numeric" min="0" max="40">
+        </label>
+        <label class="field">
+          <span class="lb">Days of diarrhoea <span class="ar" dir="rtl">عدد أيام الإسهال</span></span>
+          <input type="number" name="diarrheaDays" inputmode="numeric" min="0" max="60">
+        </label>
+        <label class="field">
+          <span class="lb">Stool character <span class="ar" dir="rtl">شكل البراز</span></span>
+          <select name="stoolChar">
+            <option value="">—</option>
+            <option value="watery">Watery / مائي</option>
+            <option value="loose">Loose / لين</option>
+            <option value="mucous">With mucus / بمخاط</option>
+            <option value="bloody">Bloody / به دم</option>
+            <option value="hard">Hard / صلب</option>
+            <option value="formed">Formed / متماسك</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Urgency <span class="ar" dir="rtl">إلحاح</span></span>
+          <select name="urgency"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Faecal incontinence <span class="ar" dir="rtl">عدم التحكم</span></span>
+          <select name="incontinence"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Constipation <span class="ar" dir="rtl">إمساك</span></span>
+          <select name="constipation"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Days since last stool <span class="ar" dir="rtl">عدد أيام من آخر تبرز</span></span>
+          <input type="number" name="daysNoBM" inputmode="numeric" min="0" max="30">
+        </label>
+        <label class="field">
+          <span class="lb">Last bowel movement <span class="ar" dir="rtl">آخر تبرز</span></span>
+          <select name="lastBM">
+            <option value="">—</option>
+            <option value="today">Today / النهاردة</option>
+            <option value="yesterday">Yesterday / إمبارح</option>
+            <option value="2 days ago">2 days ago</option>
+            <option value="3 days ago">3 days ago</option>
+            <option value="4 or more days ago">4+ days ago</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Straining at stool <span class="ar" dir="rtl">شد أثناء التبرز</span></span>
+          <select name="straining"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Flatus <span class="ar" dir="rtl">الغازات</span></span>
+          <select name="flatus">
+            <option value="">—</option>
+            <option value="normal">Normal / طبيعي</option>
+            <option value="excess">Excessive / زيادة</option>
+            <option value="absent">Absent / محتبسة</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Abdominal pain <span class="ar" dir="rtl">ألم بالبطن</span></span>
+          <select name="abdPain"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Site of pain <span class="ar" dir="rtl">مكان الألم</span></span>
+          <select name="abdPainSite">
+            <option value="">—</option>
+            <option value="Epigastric">Epigastric / أعلى البطن</option>
+            <option value="Periumbilical">Periumbilical / حول السرة</option>
+            <option value="Right upper quadrant">RUQ / أعلى يمين</option>
+            <option value="Left upper quadrant">LUQ / أعلى شمال</option>
+            <option value="Right lower quadrant">RLQ / أسفل يمين</option>
+            <option value="Left lower quadrant">LLQ / أسفل شمال</option>
+            <option value="Diffuse">Diffuse / منتشر</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Pain score 0-10 <span class="ar" dir="rtl">شدة الألم</span></span>
+          <input type="number" name="abdPainScore" inputmode="numeric" min="0" max="10">
+        </label>
+        <label class="field">
+          <span class="lb">Character <span class="ar" dir="rtl">طبيعة الألم</span></span>
+          <select name="abdPainChar">
+            <option value="">—</option>
+            <option value="Colicky">Colicky / مغص</option>
+            <option value="Constant">Constant / مستمر</option>
+            <option value="Burning">Burning / حارق</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Nausea <span class="ar" dir="rtl">غثيان</span></span>
+          <select name="nausea"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Vomiting <span class="ar" dir="rtl">ترجيع</span></span>
+          <select name="vomiting"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Vomits per day <span class="ar" dir="rtl">عدد مرات الترجيع</span></span>
+          <input type="number" name="vomitFreq" inputmode="numeric" min="0" max="30">
+        </label>
+        <label class="field">
+          <span class="lb">Vomitus <span class="ar" dir="rtl">شكل الترجيع</span></span>
+          <select name="vomitChar">
+            <option value="">—</option>
+            <option value="Food, no blood">Food / أكل</option>
+            <option value="Bile-stained">Bile / صفراء</option>
+            <option value="Coffee-ground">Coffee-ground / بني غامق</option>
+            <option value="Fresh blood">Fresh blood / دم أحمر</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Appetite <span class="ar" dir="rtl">الشهية</span></span>
+          <select name="appetite">
+            <option value="">—</option>
+            <option value="normal">Normal / طبيعية</option>
+            <option value="decreased">Decreased / قليلة</option>
+            <option value="increased">Increased / زيادة</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Weight loss (kg) <span class="ar" dir="rtl">نزول الوزن</span></span>
+          <input type="number" name="weightLoss" inputmode="decimal" min="0" step="0.5">
+        </label>
+        <label class="field">
+          <span class="lb">Over what period <span class="ar" dir="rtl">خلال مدة</span></span>
+          <input type="text" name="weightLossPeriod" placeholder="2 weeks">
+        </label>
+        <label class="field">
+          <span class="lb">Weight (kg) <span class="ar" dir="rtl">الوزن</span></span>
+          <input type="number" name="weight" inputmode="decimal" min="0" step="0.1">
+        </label>
+        <label class="field">
+          <span class="lb">Height (cm) <span class="ar" dir="rtl">الطول</span></span>
+          <input type="number" name="height" inputmode="numeric" min="0" step="1">
+        </label>
+        <label class="field">
+          <span class="lb">Difficulty swallowing <span class="ar" dir="rtl">صعوبة البلع</span></span>
+          <select name="dysphagia"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Jaundice <span class="ar" dir="rtl">صفار</span></span>
+          <select name="jaundice"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Abdominal distension <span class="ar" dir="rtl">انتفاخ البطن</span></span>
+          <select name="distension"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Ascites <span class="ar" dir="rtl">استسقاء</span></span>
+          <select name="ascites"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Bowel sounds <span class="ar" dir="rtl">أصوات الأمعاء</span></span>
+          <select name="bowelSounds">
+            <option value="">—</option>
+            <option value="normal">Normal / طبيعية</option>
+            <option value="hyperactive">Hyperactive / زيادة</option>
+            <option value="hypoactive">Hypoactive / قليلة</option>
+            <option value="absent">Absent / غائبة</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Tenderness <span class="ar" dir="rtl">ألم بالجس</span></span>
+          <select name="tenderness">
+            <option value="">—</option>
+            <option value="none">None / لا يوجد</option>
+            <option value="mild">Mild / بسيط</option>
+            <option value="moderate">Moderate / متوسط</option>
+            <option value="severe">Severe / شديد</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Guarding / rigidity <span class="ar" dir="rtl">تيبس البطن</span></span>
+          <select name="rigidity"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Perianal skin <span class="ar" dir="rtl">جلد حول الشرج</span></span>
+          <select name="perianalSkin">
+            <option value="">—</option>
+            <option value="intact">Intact / سليم</option>
+            <option value="excoriated">Red / excoriated / ملتهب</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Black tarry stool <span class="ar" dir="rtl">براز أسود</span></span>
+          <select name="melena"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Vomiting blood <span class="ar" dir="rtl">ترجيع دم</span></span>
+          <select name="hematemesis"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Fresh rectal bleeding <span class="ar" dir="rtl">دم من الشرج</span></span>
+          <select name="rectalBleeding"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Nasogastric tube <span class="ar" dir="rtl">أنبوبة معدة</span></span>
+          <select name="ngTube"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Tube feeding <span class="ar" dir="rtl">تغذية بالأنبوبة</span></span>
+          <select name="tubeFeeding"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Recent abdominal surgery <span class="ar" dir="rtl">جراحة بطن حديثة</span></span>
+          <select name="abdSurgery"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Diet <span class="ar" dir="rtl">نوع الأكل</span></span>
+          <select name="dietType">
+            <option value="">—</option>
+            <option value="regular">Regular / عادي</option>
+            <option value="soft">Soft / لين</option>
+            <option value="liquid">Liquid / سائل</option>
+            <option value="npo">Nil by mouth / صايم</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Tolerance of meals <span class="ar" dir="rtl">تحمل الأكل</span></span>
+          <select name="dietTolerance">
+            <option value="">—</option>
+            <option value="good">Good / جيد</option>
+            <option value="poor">Poor / ضعيف</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Fluid intake (mL/day) <span class="ar" dir="rtl">السوائل في اليوم</span></span>
+          <input type="number" name="fluidIntake" inputmode="numeric" min="0" max="8000" step="100">
+        </label>
+        <label class="field">
+          <span class="lb">Potassium (mEq/L) <span class="ar" dir="rtl">البوتاسيوم</span></span>
+          <input type="number" name="potassium" inputmode="decimal" min="1" max="8" step="0.1">
+        </label>
+        <label class="field">
+          <span class="lb">Sodium (mEq/L) <span class="ar" dir="rtl">الصوديوم</span></span>
+          <input type="number" name="sodium" inputmode="numeric" min="100" max="180" step="1">
+        </label>
+        <label class="field">
+          <span class="lb">Suspected infection <span class="ar" dir="rtl">عدوى محتملة</span></span>
+          <select name="infectionSuspected"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">History of peptic ulcer <span class="ar" dir="rtl">قرحة سابقة</span></span>
+          <select name="ulcerHistory"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+      </div>
+      <fieldset class="checks">
+        <legend>Current medicines <span class="ar" dir="rtl">الأدوية الحالية</span></legend>
+        <label><input type="checkbox" name="meds" value="opioid"> Opioid / مسكن أفيوني</label>
+        <label><input type="checkbox" name="meds" value="laxative"> Laxative / ملين</label>
+        <label><input type="checkbox" name="meds" value="antibiotic"> Antibiotic / مضاد حيوي</label>
+        <label><input type="checkbox" name="meds" value="diuretic"> Diuretic / مدر بول</label>
+        <label><input type="checkbox" name="meds" value="anticoagulant"> Anticoagulant / مضاد تخثر</label>
+        <label><input type="checkbox" name="meds" value="sedative"> Sedative / مهدئ</label>
+      </fieldset>
+    </details>
+
+    <details class="sec" open>
+      <summary><span>4. Vital signs and general condition</span><span class="ar" dir="rtl">العلامات الحيوية والحالة العامة</span></summary>
+      <div class="grid">
+        <label class="field">
+          <span class="lb">Temperature (°C) <span class="ar" dir="rtl">الحرارة</span></span>
+          <input type="number" name="temp" inputmode="decimal" min="30" max="45" step="0.1">
+        </label>
+        <label class="field">
+          <span class="lb">Pulse (per min) <span class="ar" dir="rtl">النبض</span></span>
+          <input type="number" name="pulse" inputmode="numeric" min="20" max="220">
+        </label>
+        <label class="field">
+          <span class="lb">Respirations (per min) <span class="ar" dir="rtl">التنفس</span></span>
+          <input type="number" name="rr" inputmode="numeric" min="4" max="70">
+        </label>
+        <label class="field">
+          <span class="lb">Systolic BP <span class="ar" dir="rtl">الانقباضي</span></span>
+          <input type="number" name="sbp" inputmode="numeric" min="40" max="260">
+        </label>
+        <label class="field">
+          <span class="lb">Diastolic BP <span class="ar" dir="rtl">الانبساطي</span></span>
+          <input type="number" name="dbp" inputmode="numeric" min="20" max="160">
+        </label>
+        <label class="field">
+          <span class="lb">SpO2 (%) <span class="ar" dir="rtl">الأكسجين</span></span>
+          <input type="number" name="spo2" inputmode="numeric" min="50" max="100">
+        </label>
+        <label class="field">
+          <span class="lb">Pain score 0-10 <span class="ar" dir="rtl">درجة الألم</span></span>
+          <input type="number" name="painScore" inputmode="numeric" min="0" max="10">
+        </label>
+        <label class="field">
+          <span class="lb">Urine output (mL/hour) <span class="ar" dir="rtl">البول في الساعة</span></span>
+          <input type="number" name="urineOut" inputmode="numeric" min="0" max="2000">
+        </label>
+        <label class="field">
+          <span class="lb">Mucous membranes <span class="ar" dir="rtl">الأغشية المخاطية</span></span>
+          <select name="mm">
+            <option value="">—</option>
+            <option value="moist">Moist / رطبة</option>
+            <option value="dry">Dry / جافة</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Skin turgor <span class="ar" dir="rtl">مرونة الجلد</span></span>
+          <select name="skinTurgor">
+            <option value="">—</option>
+            <option value="normal">Normal / طبيعية</option>
+            <option value="decreased">Decreased / قليلة</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Skin integrity <span class="ar" dir="rtl">سلامة الجلد</span></span>
+          <select name="skinIntegrity">
+            <option value="">—</option>
+            <option value="intact">Intact / سليم</option>
+            <option value="broken">Broken / مجروح</option>
+            <option value="pressure-injury">Pressure injury / قرحة فراش</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Oedema <span class="ar" dir="rtl">تورم</span></span>
+          <select name="edema"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Thirst <span class="ar" dir="rtl">عطش</span></span>
+          <select name="thirst"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Mobility <span class="ar" dir="rtl">الحركة</span></span>
+          <select name="activity">
+            <option value="">—</option>
+            <option value="independent">Independent / لوحده</option>
+            <option value="assisted">Needs help / بمساعدة</option>
+            <option value="bedbound">Bed bound / ملازم الفراش</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Weakness <span class="ar" dir="rtl">ضعف عام</span></span>
+          <select name="weakness"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Dizziness on standing <span class="ar" dir="rtl">دوخة عند الوقوف</span></span>
+          <select name="dizziness"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Gait <span class="ar" dir="rtl">المشي</span></span>
+          <select name="gait">
+            <option value="">—</option>
+            <option value="steady">Steady / ثابت</option>
+            <option value="unsteady">Unsteady / متعثر</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Fell before <span class="ar" dir="rtl">وقع قبل كده</span></span>
+          <select name="fallsHistory"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Consciousness <span class="ar" dir="rtl">الوعي</span></span>
+          <select name="consciousness">
+            <option value="">—</option>
+            <option value="alert">Alert / واعي</option>
+            <option value="drowsy">Drowsy / نعسان</option>
+            <option value="confused">Confused / مشوش</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Breathlessness <span class="ar" dir="rtl">نهجان</span></span>
+          <select name="dyspnea"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Chills <span class="ar" dir="rtl">رعشة</span></span>
+          <select name="chills"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Sores in the mouth <span class="ar" dir="rtl">جروح بالفم</span></span>
+          <select name="mouthSores"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Intravenous line <span class="ar" dir="rtl">كانيولا</span></span>
+          <select name="ivAccess"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Diabetes <span class="ar" dir="rtl">سكر</span></span>
+          <select name="diabetes"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Sleep (hours/night) <span class="ar" dir="rtl">ساعات النوم</span></span>
+          <input type="number" name="sleepHours" inputmode="decimal" min="0" max="24" step="0.5">
+        </label>
+        <label class="field">
+          <span class="lb">Sleep disturbed <span class="ar" dir="rtl">نوم متقطع</span></span>
+          <select name="sleepDisturbed"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field">
+          <span class="lb">Fatigue <span class="ar" dir="rtl">الإجهاد</span></span>
+          <select name="fatigue">
+            <option value="">—</option>
+            <option value="none">None / لا يوجد</option>
+            <option value="mild">Mild / بسيط</option>
+            <option value="moderate">Moderate / متوسط</option>
+            <option value="severe">Severe / شديد</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Anxiety <span class="ar" dir="rtl">القلق</span></span>
+          <select name="anxiety">
+            <option value="">—</option>
+            <option value="none">None / لا يوجد</option>
+            <option value="mild">Mild / بسيط</option>
+            <option value="moderate">Moderate / متوسط</option>
+            <option value="severe">Severe / شديد</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lb">Worried about the illness <span class="ar" dir="rtl">قلقان من المرض</span></span>
+          <select name="worried"><option value="">—</option><option value="yes">Yes / نعم</option><option value="no">No / لا</option></select>
+        </label>
+        <label class="field wide">
+          <span class="lb">What he said he is worried about <span class="ar" dir="rtl">بيقلق من إيه</span></span>
+          <input type="text" name="concerns" placeholder="in his own words">
+        </label>
+      </div>
+      <fieldset class="checks">
+        <legend>What he needs teaching about <span class="ar" dir="rtl">محتاج يتعلم إيه</span></legend>
+        <label><input type="checkbox" name="knowledgeNeeds" value="diet"> Diet / الأكل</label>
+        <label><input type="checkbox" name="knowledgeNeeds" value="medication"> Medicines / الأدوية</label>
+        <label><input type="checkbox" name="knowledgeNeeds" value="disease"> The condition / المرض</label>
+        <label><input type="checkbox" name="knowledgeNeeds" value="followup"> Follow-up / المتابعة</label>
+      </fieldset>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="btn-build" class="primary big">Build the care plan <span class="ar" dir="rtl">اعمل الخطة</span></button>
+      <div class="secondary-actions">
+        <button type="button" id="btn-sample">Load an example case</button>
+        <button type="button" id="btn-clear">Clear</button>
+      </div>
+    </div>
+  </form>
+
+  <p id="empty" class="empty" hidden></p>
+  <section id="results" hidden></section>
+
+</main>
+
+<footer class="no-print">
+  <div class="wrap">
+    <p>Built for clinical practice. The plan is a draft: every diagnosis lists the findings that produced it, so check each one against the patient before you hand it in.</p>
+    <p class="small">Diagnosis labels and codes follow NANDA-I. Assessment and interventions follow standard adult medical-surgical nursing practice.</p>
+  </div>
+</footer>
+
+<div id="flash" class="flash" hidden></div>
+
+<script src="engine.js"></script>
+<script src="rules-gi.js"></script>
+<script src="rules-general.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
